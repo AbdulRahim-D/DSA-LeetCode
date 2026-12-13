@@ -1,13 +1,27 @@
+import java.util.HashMap;
+
 class Solution {
     public int[] twoSum(int[] nums, int target) {
+        HashMap <Integer,ArrayList<Integer>> map=new HashMap<>();
         int diff;
-        for(int i=0;i<nums.length;i++){
+        if(nums.length==0)
+         return new int[]{-1,-1};
+         for(int i=0;i< nums.length;i++){
+
+            map.putIfAbsent(nums[i],new ArrayList<>());
+            map.get(nums[i]).add(i);
+         }
+         for(int i=0;i<nums.length;i++){
             diff=target-nums[i];
-            for(int j=i+1;j<nums.length;j++){
-                if(diff==nums[j])
-                return new int[]{i,j};
-            } 
+           if( map.containsKey(diff)){
+            if(map.get(diff).get(0)==i)
+            continue;
+            return new int[]{map.get(diff).get(0),i};
+
+           }
+         }
+         return new int[]{-1,-1};
+
+         
     }
-    return new int[]{-1,-1};
-}
 }
